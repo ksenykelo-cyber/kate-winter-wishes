@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year, Kate!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;color:#fff4d8;background:radial-gradient(ellipse at 50% 95%,#678baa,#193758 56%,#09162f);height:100svh;min-height:570px;position:relative;overflow-x:hidden;font:16px Arial;display:flex;flex-direction:column;align-items:center;justify-content:center}
+canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+header,main,footer{position:relative}h1{font:normal clamp(25px,min(8vw,7vh),82px) Georgia;margin:0 0 7px;letter-spacing:-.04em}header{color:#fff2cd;text-shadow:0 2px 20px #091932}small{color:#dbeafa;font-size:clamp(14px,2vh,19px)}
+main{width:min(99vw,65svh);min-width:min(360px,99vw);aspect-ratio:5/6}
+button{cursor:pointer;border:none;background:none;color:inherit;font:inherit}
+main button{position:absolute;width:16%;padding:0;transform:translate(-50%,-50%) rotate(var(--r));transition:.25s;filter:drop-shadow(0 5px 4px #04122699)}
+main button:hover,main button:focus-visible{scale:1.16;rotate:4deg;z-index:1}
+svg{display:block;overflow:visible}
+footer{color:#132d49;font-weight:bold;font-size:14px;background:#edf7ffdf;border-radius:30px;padding:8px 18px;display:flex;align-items:center;gap:12px}footer button{font-size:21px;padding:0}
+dialog{background:#ffefd2;color:#233c39;border:6px double #b28a47;border-radius:15px;width:min(90vw,420px);padding:40px 30px 32px;box-shadow:0 16px 70px #04163288}
+dialog[open]{animation:pop .4s ease-out}dialog::backdrop{background:#041125a8;backdrop-filter:blur(5px)}
+@keyframes pop{from{opacity:0;transform:translateY(50px) rotate(-6deg) scale(.8)}}
+h2{font:normal 35px Georgia;margin:18px 0;color:#a52e32}p{font:21px/1.5 Georgia}#close{position:absolute;right:8px;top:6px;font-size:28px}#next{background:#125445;color:white;padding:13px 22px;border-radius:28px}
+</style>
+<canvas id=sky></canvas><header><h1>Happy New Year, Kate!</h1><small>Tap an envelope to open a New Year’s wish</small></header>
+<main id=tree><canvas id=pine width=1200 height=1440></canvas></main>
+<footer><span id=count aria-live=polite></span><button id=reset aria-label="Reset all envelopes" title="Start over">↻</button></footer>
+<canvas id=snow></canvas>
+<dialog id=card><button id=close aria-label="Close">×</button><div style="font:30px Georgia;color:#b78a37">✧ ✴ ✧</div><h2></h2><p></p><button id=next></button></dialog>
+<script>
+const wishes=[
+['Thank you, Kate!','This year, I wanted to give you a little homework. Open nine envelopes, smile at least once, and enjoy the holidays. No deadline!'],
+['The right words','Sometimes I have to search for the right words in English. Today they’re easy to find. I’m so glad you’re my teacher.'],
+['A slow morning','I hope your holidays include a morning with no alarm, a book you can’t put down, and a cup of tea you actually get to finish while it’s hot.'],
+['A little magic','May an ordinary Tuesday bring you the kind of good news that makes you call someone before you’ve even put your coat down.'],
+['That “aha!” moment','I wish you lots of moments when a student’s face lights up and you know something has finally clicked. I love being on the other side of those moments.'],
+['A new adventure','I hope you get to wander somewhere new this year and come home with a favourite little café, a funny story, and far too many photos.'],
+['Time to laugh','May you spend long evenings with people who make you laugh so hard you forget what you were trying to say.'],
+['A wish in English','If I could give you one superpower, it would be the ability to handle any conditional, even the mixed ones. Oh, wait… you already have that one! Could I borrow it?'],
+['Happy New Year!','Kate, thank you for giving me the confidence to speak up, mistakes and all. I hope the coming year brings you as much encouragement as you give your students.']
+]
+let c=pine.getContext('2d'),R=Math.random
+function line(x,y,a,b,w,col){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function glow(x,y,r){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#ffec93');g.addColorStop(.24,'#ffac3399');g.addColorStop(1,'#ff990000');dot(x,y,r,g)}
+c.scale(2,2);c.translate(300,0);c.lineCap='round'
+line(0,510,0,681,38,'#513335')
+for(let y=595;y>74;y-=12){
+let width=y*.43+20*Math.sin(y*.063)
+for(let i=0;i<25;i++){
+let a=(R()*2-1)*width,b=y+40+R()*38-Math.abs(a)*.09
+line(0,y-54,a,b,15,'#052e30')
+for(let j=0;j<20;j++){
+let t=R(),x=a*t,v=y-54+(b-y+54)*t
+let color=['#06413b','#0a5847','#16705a','#287e67','#0b3535'][i%5]
+let dx=Math.sign(a)*(9+R()*24),dy=R()*38-18
+line(x,v,x+dx,v+dy,3,color)
+for(let k=0;k<8;k++){let z=k/8;line(x+dx*z,v+dy*z,x+dx*z+dx*.5,v+dy*z+dy*.5+R()*22-11,1.35,k%3?color:'#48977b')}
+}}}
+for(let y=160;y<650;y+=108){
+let w=y*.411
+for(let x=-w;x<w;x+=2){
+let v=y+27*Math.cos(x/w*2.7)+x*.05
+dot(x,v,1.3,'#c38b44')
+if(Math.round((x+w)/2)%11===0){glow(x,v,23);dot(x,v,3.8,'#fff9c9')}
+}}
+for(let i=0;i<58;i++){let y=126+R()*508,x=(R()-.5)*y*.78,r=4+R()*8
+let g=c.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);g.addColorStop(0,'#fff4bf');g.addColorStop(.38,i%2?'#ff5250':'#ffce64');g.addColorStop(1,i%2?'#920e27':'#995516');dot(x,y,r,g)}
+glow(0,65,84)
+for(let i=0;i<10;i++){let a=i*Math.PI/5,r=i%2?22:49,b=a+Math.PI/5,s=i%2?49:22;c.beginPath();c.moveTo(0,65);c.lineTo(r*Math.sin(a),65-r*Math.cos(a));c.lineTo(s*Math.sin(b),65-s*Math.cos(b));c.fillStyle=i%2?'#ffbf43':'#fff0a0';c.fill()}
+let seen=new Set
+try{seen=new Set(JSON.parse(localStorage.kateTree))}catch{}
+const buttons=[[0,157],[-65,271],[66,283],[-116,409],[32,395],[142,466],[-172,566],[-44,550],[88,601]].map(([x,y],i)=>{
+let b=document.createElement('button');tree.append(b);b.style.cssText='left:'+(50+x/6)+'%;top:'+y/7.2+'%;--r:'+(i%2?-10:9)+'deg';b.onclick=()=>openWish(i);return b})
+function draw(){
+try{localStorage.kateTree=JSON.stringify([...seen])}catch{}
+count.textContent=seen.size===9?'All 9 opened! Happy New Year!':seen.size+' of 9 opened'
+buttons.forEach((b,i)=>{
+let red=[1,4,5,6,8].includes(i),done=seen.has(i)
+b.ariaLabel='Envelope '+(i+1)+(done?', opened':'')
+b.innerHTML=`<svg viewBox="0 0 100 70"><path d="M37 0 Q50 -48 63 0" fill="none" stroke="#ffd274" stroke-width="2"/><rect width="100" height="70" rx="5" fill="${red?'#ac2031':'#d99d57'}"/><path d="M0 68L50 25L100 68Z" fill="${red?'#e34242':'#ffe1a3'}"/><path d="M1 2H99L50 44Z" fill="${red?'#f45950':'#fff2cd'}" stroke="#ffce80"/><circle cx="50" cy="40" r="14" fill="${done?'#126952':red?'#d88921':'#b42331'}" stroke="#ffdb83" stroke-width="2"/><text x="50" y="47" text-anchor="middle" fill="#fff5bf" font-size="21">${done?'✓':'✳'}</text></svg>`})}
+function openWish(i){seen.add(i);draw();card.querySelector('h2').textContent=wishes[i][0];card.querySelector('p').textContent=wishes[i][1];let j=buttons.findIndex((_,k)=>!seen.has(k));next.textContent=j<0?'Back to the tree':'Next wish';next.onclick=()=>j<0?card.close():openWish(j);card.showModal()}
+document.querySelector('#close').onclick=()=>card.close();card.onclick=e=>{if(e.target===card)card.close()};reset.onclick=()=>{seen.clear();draw()};draw()
+let W,H,F
+function backdrop(){
+W=sky.width=snow.width=document.body.clientWidth;H=sky.height=snow.height=document.body.clientHeight;c=sky.getContext('2d')
+for(let i=0;i<W/4;i++)dot(R()*W,R()*H,R()*1.5,'#fffadc99')
+for(let layer=0;layer<3;layer++){
+let col=['#466989','#284869','#102e4c'][layer]
+for(let x=0;x<W;x+=9+layer*9){
+let y=H*(.86+.04*layer),h=H*(.09+R()*.33)*Math.pow(Math.abs(x/W-.5)*2,2)
+for(let k=0;k<8;k++){let a=h*(.12+k*.025);c.fillStyle=col;c.beginPath();c.moveTo(x,y-h+k*h*.115);c.lineTo(x-a*.55,y-h+k*h*.115+a);c.lineTo(x+a*.55,y-h+k*h*.115+a);c.fill()}}
+c.fillRect(0,H*(.86+.04*layer),W,H)}
+for(let i=0;i<2;i++){c.fillStyle=i?'#d1e4f6':'#9dbedc';c.beginPath();c.moveTo(0,H);c.lineTo(0,H*(.82+i*.11));c.quadraticCurveTo(W*.5,H*(.98-i*.02),W,H*(.88-i*.04));c.lineTo(W,H);c.fill()}
+F=Array.from({length:150},()=>[R()*W,R()*H,1+R()*2]);c=snow.getContext('2d')}
+onresize=backdrop;backdrop()
+function fall(){c.clearRect(0,0,W,H);for(let f of F){dot(f[0]+12*Math.sin(f[1]/70),f[1],f[2],'#ffffffaa');f[1]=(f[1]+f[2]*.23)%H}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(fall)}fall()
+</script></html>
